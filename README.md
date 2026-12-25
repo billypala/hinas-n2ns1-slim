@@ -20,13 +20,25 @@
 
 ![运行监测与日志](docs/screenshots/monitor.png)
 
+## 实机验证（n2ns1）
+
+已在 Hi3798MV200 n2ns1 真机上用 HiTool（TTL + 网口）刷入 fix1 包，8 个分区全部勾选，烧写耗时 7 分 44 秒；重启后 HDMI 输出 tty1 登录界面，WebUI 8080、SSH、fbvc、systemd-networkd 均正常。
+
+截图已脱敏：HiTool 图裁掉了本机串口/网段/板端 MAC 和本地目录，只保留分区列表与烧写成功提示。
+
+![HiTool 烧写成功](docs/screenshots/hitool-flash-success.png)
+
+![HDMI tty1 登录界面](docs/screenshots/tty1-login.png)
+
 ## 下载
 
 - **GitHub Release（推荐）**：[v2026.12.26](https://github.com/billypala/hinas-n2ns1-slim/releases/tag/v2026.12.26)
-- 直链：https://github.com/billypala/hinas-n2ns1-slim/releases/download/v2026.12.26/hinas-n2ns1-webui-hitool-20261226.zip
-- 文件：`hinas-n2ns1-webui-hitool-20261226.zip`
-- 大小：154,247,703 字节
-- SHA-256：`2acc5be6ff474fb882918f347b8dc7b69a2e31cbf33faae803f68c58f2d78028`
+- 直链：https://github.com/billypala/hinas-n2ns1-slim/releases/download/v2026.12.26/hinas-n2ns1-webui-hitool-20261226-fix1.zip
+- 文件：`hinas-n2ns1-webui-hitool-20261226-fix1.zip`
+- 大小：127,404,279 字节
+- ZIP SHA-256：`4e05a31fcf429d8a46c4bb22351e653917ad46f810527ae1a69e544489321957`
+- 包内 `rootfs-64.img.gz`：117,715,042 字节，SHA-256 `6eb4e342cd247ddc8a0098e687efd59cbc4451c765a6d78e3749aaeb19e36b23`
+- **fix1 说明**：修复旧版在线抓取导致 ext4 日志未落盘、`hinas-webui.service` 数据块损坏的问题；旧包请勿再使用。
 
 ## 修改了哪些地方
 
@@ -52,7 +64,8 @@
 - 重置 root 密码哈希为镜像默认值 `ecoo1234`，并刷新密码最后修改时间避免首次启动即到期锁定。
 - 清空 `/etc/machine-id` 并删除原 SSH 主机密钥，新增并启用 `ssh-hostkey-regen.service`：首次启动自动重新生成 machine-id 和 SSH 主机密钥，不同盒子不会共用密钥与指纹。
 - WebUI 页面移除写死的私有 IP 和示例内网 IP，改为通用文案。
-- 清理后重新抓取根分区镜像，抓取时停止 `hinas-webui`、`fbvc`、`rsyslog`、`cron`、`systemd-timesyncd`。
+- 镜像定稿：对在线抓取的 rootfs 做离线 `e2fsck -fy` 修复，重写损坏的 `/etc/systemd/system/hinas-webui.service`，删除 `/opt/hinas-webui/backup/`，并将 `server.py` 中的示例 MAC 改为 `02:1a:2b:3c:4d:5e`；最终 `e2fsck -fn` 无错误。
+- 根文件系统实测占用约 283MB，可用约 3.2GB。
 
 ### 3. 启动参数与 MMZ
 
@@ -110,7 +123,7 @@ zip 内每个文件及校验值见 [firmware/SHA256SUMS.txt](firmware/SHA256SUMS
 
 ## 已知限制
 
-- 未记录完整的真机 HiTool 烧录验证；`解压rootfs-64.bat` 仅静态生成，未在 Windows 实跑验证。首次刷机请自行承担救砖风险。
+- 已在 n2ns1 真机验证 HiTool 烧录与首次启动；`解压rootfs-64.bat` 已在 Windows 实跑验证生成 `rootfs-64.img`。不同批次或硬件版本请自行确认兼容性。
 - 镜像中 MAC 为占位地址，局域网多台设备需要先随机 MAC。
 - WebUI 是明文 HTTP，只适合可信局域网，不要直接暴露公网。
 - WebUI 实时 /proc 与 systemd 相关功能主要面向海纳思系统。
