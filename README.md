@@ -12,7 +12,13 @@
 
 ## 界面截图
 
-预装的 hinas-webui（8080 端口），截图使用脱敏演示数据：IP `192.168.1.100`、MAC `02:1a:2b:3c:4d:5e`、主机名 `hinas-n2ns1` 均为占位，不是真实设备信息。
+### 大内存模式（MMZ 32MB → Linux 总内存 880MB）
+
+![大内存模式：MMZ 32MB，Linux 可用内存 880MB](docs/screenshots/memory-880mb.png)
+
+> 实机截图：把 MMZ 从默认 256MB 调到 32MB 后，Linux 总内存从 656MB 提升到 **880MB**（约多出 224MB），图中当前占用仅 82MB。截图中的 MAC 与 IPv4 已脱敏。该档位 MMZ 余量约 15MB，适合不跑海思硬解的场景；若出现 HDMI 黑屏请调回 64/128MB。
+
+预装的 hinas-webui（8080 端口），其余截图使用脱敏演示数据：IP `192.168.1.100`、MAC `02:1a:2b:3c:4d:5e`、主机名 `hinas-n2ns1` 均为占位，不是真实设备信息。
 
 ![WebUI 总览](docs/screenshots/dashboard.png)
 
