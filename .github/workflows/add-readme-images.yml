@@ -1,0 +1,29 @@
+name: add-readme-images
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  add:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download README, logo and screenshots
+        run: |
+          mkdir -p docs/screenshots
+          curl -fsSL -o README.md "https://aka.doubaocdn.com/s/3WETeCsqN3"
+          curl -fsSL -o docs/cwnas-logo.png "https://aka.doubaocdn.com/s/QN6FNsajOe"
+          curl -fsSL -o docs/screenshots/dashboard.png "https://aka.doubaocdn.com/s/NPaTsMkOaC"
+          curl -fsSL -o docs/screenshots/mmz.png "https://aka.doubaocdn.com/s/SknnQRTOMt"
+          curl -fsSL -o docs/screenshots/monitor.png "https://aka.doubaocdn.com/s/JXwRCrNieK"
+          file docs/cwnas-logo.png docs/screenshots/*.png
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs
+          git rm --quiet .github/workflows/add-readme-images.yml
+          git commit -m "Add sanitized screenshots and logo to README [skip-screenshots]"
+          git push
