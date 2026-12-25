@@ -6,6 +6,20 @@
 
 > 个人整理修改版，非海纳思或海思官方固件；刷机有风险，仅适用于同款同配置机器。
 
+<p align="center">
+  <img src="docs/cwnas-logo.png" alt="CWNAS 开机 Logo" width="560">
+</p>
+
+## 界面截图
+
+预装的 hinas-webui（8080 端口），截图使用脱敏演示数据：IP `192.168.1.100`、MAC `02:1a:2b:3c:4d:5e`、主机名 `hinas-n2ns1` 均为占位，不是真实设备信息。
+
+![WebUI 总览](docs/screenshots/dashboard.png)
+
+![MMZ 面板](docs/screenshots/mmz.png)
+
+![运行监测与日志](docs/screenshots/monitor.png)
+
 ## 下载
 
 - **GitHub Release（推荐）**：[v2026.12.26](https://github.com/billypala/hinas-n2ns1-slim/releases/tag/v2026.12.26)
